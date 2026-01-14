@@ -1,0 +1,2 @@
+[console_scripts]
+llm-training-pipeline = llm_training_pipeline.__main__:main

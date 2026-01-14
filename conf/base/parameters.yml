@@ -1,0 +1,256 @@
+# Parameters for LLM Training Pipeline
+
+# Data preparation parameters (legacy - local file only)
+raw_text_path: data/01_raw/tiny.txt
+train_split: 0.9  # Fraction of data for training (rest for validation)
+block_size: 256   # Sequence length for training
+min_sequence_length: 128  # Minimum sequence length for validation
+
+# Enhanced data source configuration (supports HuggingFace datasets)
+# Uncomment one of the configurations below:
+
+# Option 1: Local file (backwards compatible)
+# data_source_config:
+#   source_type: "local"
+#   path_or_name: "data/01_raw/tiny.txt"
+#   max_samples: null
+
+# Option 2: HuggingFace dataset examples (comment out the local config above to use)
+# Small datasets for testing:
+# data_source_config:
+#   source_type: "huggingface"
+#   path_or_name: "wikitext"
+#   subset: "wikitext-2-raw-v1"
+#   split: "train"
+#   text_column: "text"
+#   max_samples: 1000  # Limit for testing
+#   streaming: false
+
+# Option 3: Larger HuggingFace dataset with streaming
+# data_source_config:
+#   source_type: "huggingface"
+#   path_or_name: "fawern/Text-to-sql-query-generation"
+#   split: "train"
+#   text_column: "text"
+#   max_samples: 10000  # Limit for demo
+#   streaming: true
+#   cache_dir: "./hf_cache"
+
+# Active configuration - ArtificialAnalysis/AA-Omniscience-Public dataset
+data_source_config:
+  source_type: "huggingface"
+  path_or_name: "ArtificialAnalysis/AA-Omniscience-Public"
+  split: "train"
+  text_column: "question"  # Will auto-detect and combine with answer column
+  text_combination_strategy: "conversation"  # Options: "conversation", "qa_format", "domain_context", "concatenate"
+  qa_separator: "\n\n"  # Separator between Q&A pairs
+  max_samples: 1000  # Start with a small sample for testing
+  streaming: false  # Use regular dataset first to avoid streaming issues
+  trust_remote_code: false
+
+# Backup configuration - Local file (safe and reliable)
+# data_source_config:
+#   source_type: "local"
+#   path_or_name: "data/01_raw/tiny.txt"
+#   max_samples: null
+
+# Text preprocessing configuration
+preprocessing_config:
+  normalize_whitespace: true
+  remove_excess_newlines: true
+  fix_encoding_issues: true
+  remove_control_chars: true
+  min_line_length: 10
+  filter_language: null  # e.g., "en" for English filtering
+  remove_duplicates: false
+
+# Dataset splitting configuration
+split_strategy: "sequential"  # Options: "sequential", "random", "interleaved"
+random_seed: 42
+
+# Sequence creation strategy
+sequence_strategy: "sliding"  # Options: "sliding", "non_overlapping", "random"
+stride: null  # Auto-determined based on strategy
+
+# Data quality thresholds
+quality_thresholds:
+  min_vocab_coverage: 0.1
+  max_oov_ratio: 0.1
+  min_compression_ratio: 0.5
+  max_compression_ratio: 10.0
+  min_token_diversity: 0.1
+
+# Sampling and inspection
+num_data_samples: 5  # Number of samples to create for inspection
+
+# Byte-level tokenization parameters (vocab_size=256)
+# No additional parameters needed
+
+# BPE tokenization parameters  
+vocab_size: 8000  # Size of BPE vocabulary (unified parameter name)
+bpe_vocab_size: 8000  # Size of BPE vocabulary (legacy)
+special_tokens:
+  - "<s>"      # Start token
+  - "</s>"     # End token  
+  - "<pad>"    # Padding token
+  - "<unk>"    # Unknown token
+  - "<mask>"   # Mask token for future use
+
+bpe_config:
+  vocab_source: "local"  # Options: "local", "llama3"
+  special_tokens: ["<s>", "</s>", "<pad>", "<unk>", "<mask>"]
+  min_frequency: 2
+  add_prefix_space: false
+  trim_offsets: true
+  # Llama 3 specific settings
+  llama3_vocab_path: null  # Path to Llama 3 tokenizer files
+  llama3_model_id: "microsoft/DialoGPT-medium"  # HuggingFace model ID (using public model for demo)
+# llama3_model_id: "meta-llama/Llama-3.2-1B"
+# Model architecture parameters (for future training phases)
+model:
+  n_layer: 4      # Number of transformer layers
+  n_head: 4       # Number of attention heads
+  n_embd: 256     # Embedding dimension
+  dropout: 0.1    # Dropout rate
+  bias: false     # Whether to use bias in linear layers
+
+# Training parameters (for future training phases)
+training:
+  batch_size: 16    # Training batch size
+  learning_rate: 3e-4  # Initial learning rate
+  max_epochs: 10    # Maximum training epochs
+  eval_interval: 100   # Steps between evaluations
+  sample_every: 200    # Steps between sampling
+  
+# Data loading parameters
+data_loading:
+  num_workers: 4    # Number of data loading workers
+  pin_memory: true  # Pin memory for faster GPU transfer
+  shuffle: true     # Shuffle training data
+  
+# Validation parameters
+validation:
+  eval_iters: 50    # Number of validation iterations
+  min_val_loss_improvement: 0.001  # Minimum improvement for early stopping
+
+# =============================================================================
+# LLM TRAINING CONFIGURATIONS
+# =============================================================================
+
+# Basic GPT Configuration (Transformer fundamentals)
+basic_gpt_config:
+  block_size: 256   # Match data preparation block size
+  n_layer: 2        # Fewer layers for faster training
+  n_head: 2         # Fewer heads
+  n_embd: 128       # Smaller embedding dimension
+  dropout: 0.1
+  # Modern techniques disabled for basic model
+  use_rmsnorm: false
+  use_swiglu: false
+  use_rope: false
+  max_pos: 4096
+  sliding_window: null
+  attention_sink: 0
+  n_kv_head: null
+
+# Modern GPT Configuration (Advanced techniques)
+modern_gpt_config:
+  block_size: 512
+  n_layer: 6
+  n_head: 8
+  n_embd: 512
+  dropout: 0.0
+  # Modern techniques enabled
+  use_rmsnorm: true
+  use_swiglu: true
+  use_rope: true
+  max_pos: 4096
+  sliding_window: null  # Optional: 2048 for sliding window attention
+  attention_sink: 4     # Keep attention on first 4 tokens
+  n_kv_head: 4         # Grouped Query Attention (GQA)
+
+# Production GPT Configuration (Full optimizations)
+production_gpt_config:
+  block_size: 1024
+  n_layer: 12
+  n_head: 16
+  n_embd: 1024
+  dropout: 0.0
+  # All modern techniques
+  use_rmsnorm: true
+  use_swiglu: true
+  use_rope: true
+  max_pos: 8192
+  sliding_window: 4096
+  attention_sink: 8
+  n_kv_head: 8  # GQA with 8 KV heads for 16 Q heads
+
+# Basic Training Configuration
+basic_training_config:
+  batch_size: 4     # Small batch for small dataset
+  learning_rate: 1e-3
+  weight_decay: 0.1
+  grad_clip: 1.0
+  max_steps: 200    # Reduced steps for demo
+  warmup_steps: 10
+  eval_interval: 50
+  eval_iters: 5
+  sample_every: 50
+  sample_tokens: 64
+  temperature: 1.0
+  top_k: 50
+  top_p: null
+  device: "auto"
+  use_compile: false
+  use_amp: false
+
+# Modern Training Configuration
+modern_training_config:
+  batch_size: 32
+  learning_rate: 6e-4
+  weight_decay: 0.1
+  grad_clip: 1.0
+  max_steps: 2000
+  warmup_steps: 100
+  eval_interval: 200
+  eval_iters: 50
+  sample_every: 200
+  sample_tokens: 256
+  temperature: 0.8
+  top_k: 50
+  top_p: 0.9
+  device: "auto"
+  use_compile: false  # Set to true if PyTorch 2.0+ with CUDA
+  use_amp: true      # Mixed precision training
+
+# Production Training Configuration
+production_training_config:
+  batch_size: 64
+  learning_rate: 3e-4
+  weight_decay: 0.1
+  grad_clip: 1.0
+  max_steps: 5000
+  warmup_steps: 250
+  eval_interval: 500
+  eval_iters: 100
+  sample_every: 500
+  sample_tokens: 512
+  temperature: 0.8
+  top_k: 50
+  top_p: 0.95
+  device: "auto"
+  use_compile: true   # Compile for maximum performance
+  use_amp: true       # Mixed precision
+
+# Default LLM model and training configs (points to modern)
+llm_model_config: ${modern_gpt_config}
+llm_training_config: ${modern_training_config}
+
+# Final sample generation configuration
+generation_config:
+  num_samples: 3
+  prompt: "Once upon a time"
+  max_tokens: 200
+  temperature: 0.8
+  top_k: 50
+  top_p: 0.9

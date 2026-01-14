@@ -1,0 +1,194 @@
+{
+  "tokenizer_type": "byte_level",
+  "vocab_size": 256,
+  "vocab_coverage": 21.484375,
+  "tokens_used": 55,
+  "compression_ratio": 0.9910313901345291,
+  "avg_token_length": 1.0,
+  "subword_stats": {
+    "printable": 4382,
+    "whitespace": 18,
+    "control": 0,
+    "extended": 60
+  },
+  "special_token_ids": [],
+  "top_20_tokens": [
+    {
+      "token_id": 32,
+      "text": " ",
+      "frequency": 746,
+      "percentage": 16.72645739910314
+    },
+    {
+      "token_id": 101,
+      "text": "e",
+      "frequency": 464,
+      "percentage": 10.403587443946188
+    },
+    {
+      "token_id": 97,
+      "text": "a",
+      "frequency": 285,
+      "percentage": 6.390134529147982
+    },
+    {
+      "token_id": 110,
+      "text": "n",
+      "frequency": 267,
+      "percentage": 5.986547085201794
+    },
+    {
+      "token_id": 116,
+      "text": "t",
+      "frequency": 248,
+      "percentage": 5.560538116591928
+    },
+    {
+      "token_id": 114,
+      "text": "r",
+      "frequency": 245,
+      "percentage": 5.493273542600897
+    },
+    {
+      "token_id": 115,
+      "text": "s",
+      "frequency": 233,
+      "percentage": 5.2242152466367715
+    },
+    {
+      "token_id": 111,
+      "text": "o",
+      "frequency": 225,
+      "percentage": 5.044843049327354
+    },
+    {
+      "token_id": 105,
+      "text": "i",
+      "frequency": 219,
+      "percentage": 4.910313901345291
+    },
+    {
+      "token_id": 100,
+      "text": "d",
+      "frequency": 205,
+      "percentage": 4.596412556053812
+    },
+    {
+      "token_id": 104,
+      "text": "h",
+      "frequency": 184,
+      "percentage": 4.125560538116592
+    },
+    {
+      "token_id": 108,
+      "text": "l",
+      "frequency": 145,
+      "percentage": 3.2511210762331837
+    },
+    {
+      "token_id": 103,
+      "text": "g",
+      "frequency": 96,
+      "percentage": 2.1524663677130045
+    },
+    {
+      "token_id": 117,
+      "text": "u",
+      "frequency": 92,
+      "percentage": 2.062780269058296
+    },
+    {
+      "token_id": 102,
+      "text": "f",
+      "frequency": 75,
+      "percentage": 1.6816143497757847
+    },
+    {
+      "token_id": 109,
+      "text": "m",
+      "frequency": 73,
+      "percentage": 1.6367713004484303
+    },
+    {
+      "token_id": 99,
+      "text": "c",
+      "frequency": 72,
+      "percentage": 1.6143497757847534
+    },
+    {
+      "token_id": 119,
+      "text": "w",
+      "frequency": 72,
+      "percentage": 1.6143497757847534
+    },
+    {
+      "token_id": 44,
+      "text": ",",
+      "frequency": 66,
+      "percentage": 1.4798206278026906
+    },
+    {
+      "token_id": 112,
+      "text": "p",
+      "frequency": 63,
+      "percentage": 1.4125560538116593
+    }
+  ],
+  "vocabulary_sample": {
+    "79": "O",
+    "110": "n",
+    "99": "c",
+    "101": "e",
+    "32": " ",
+    "117": "u",
+    "112": "p",
+    "111": "o",
+    "97": "a",
+    "116": "t",
+    "105": "i",
+    "109": "m",
+    "44": ",",
+    "108": "l",
+    "100": "d",
+    "102": "f",
+    "114": "r",
+    "119": "w",
+    "121": "y",
+    "104": "h",
+    "118": "v",
+    "115": "s",
+    "107": "k",
+    "103": "g",
+    "46": ".",
+    "72": "H",
+    "10": "\\n",
+    "84": "T",
+    "98": "b",
+    "80": "P",
+    "76": "L",
+    "83": "S",
+    "106": "j",
+    "65": "A",
+    "39": "'",
+    "75": "K",
+    "226": "\\xe2",
+    "128": "\\x80",
+    "148": "\\x94",
+    "73": "I",
+    "113": "q",
+    "85": "U",
+    "153": "\\x99",
+    "66": "B",
+    "70": "F",
+    "77": "M",
+    "68": "D",
+    "122": "z",
+    "156": "\\x9c",
+    "157": "\\x9d",
+    "71": "G",
+    "89": "Y",
+    "87": "W",
+    "63": "?",
+    "58": ":"
+  }
+}

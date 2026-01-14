@@ -1,0 +1,29 @@
+{
+  "total_tokens": 4460,
+  "train_tokens": 4014,
+  "val_tokens": 446,
+  "vocab_size": 256,
+  "tokenizer_type": "byte_level",
+  "compression_ratio": 0.9910313901345291,
+  "min_sequence_length": 128,
+  "oov_count": 0,
+  "avg_token_length": 1.0,
+  "sufficient_train_data": true,
+  "sufficient_val_data": true,
+  "train_unique_tokens": 55,
+  "val_unique_tokens": 34,
+  "train_vocab_coverage": 0.21484375,
+  "val_vocab_coverage": 0.1328125,
+  "token_freq_mean": 81.0909090909091,
+  "token_freq_std": 134.38496570771767,
+  "most_common_token_freq": 746,
+  "token_diversity": 0.01233183856502242,
+  "oov_ratio": 0.0,
+  "avg_sequence_length": 128.0,
+  "sequence_length_variance": 0.0,
+  "validation_issues": [],
+  "validation_warnings": [
+    "Low token diversity (0.012), text may be repetitive"
+  ],
+  "validation_passed": true
+}

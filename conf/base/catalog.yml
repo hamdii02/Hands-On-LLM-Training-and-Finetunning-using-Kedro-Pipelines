@@ -1,0 +1,160 @@
+# Data Catalog for LLM Training Pipeline
+# Documentation: https://docs.kedro.org/en/stable/data/data_catalog.html
+
+# Raw data objects (in-memory)
+raw_data:
+  type: MemoryDataset
+
+# Tokenized data (both byte and BPE)
+tokenized_data:
+  type: pickle.PickleDataset
+  filepath: data/02_intermediate/tokenized_data.pkl
+
+byte_tokenization.tokenized_data_byte:
+  type: MemoryDataset
+  
+bpe_tokenization.tokenized_data_bpe:
+  type: MemoryDataset
+
+bpe_tokenization.tokenizer_metadata_bpe:
+  type: MemoryDataset
+
+# Dataset splits
+dataset_split:
+  type: MemoryDataset
+
+byte_tokenization.dataset_split_byte:
+  type: MemoryDataset
+  
+bpe_tokenization.dataset_split_bpe:
+  type: MemoryDataset
+
+# Validation statistics
+validation_stats:
+  type: json.JSONDataset
+  filepath: data/08_reporting/validation_stats.json
+
+# =============================================================================
+# LLM TRAINING PIPELINE DATASETS
+# =============================================================================
+
+# Training configuration
+training_config:
+  type: MemoryDataset
+
+# Model artifacts from training
+model_artifacts:
+  type: MemoryDataset
+
+# Training artifacts summary
+artifacts_summary:
+  type: json.JSONDataset
+  filepath: data/06_models/training_summary.json
+
+# Generated samples from trained model
+generated_samples:
+  type: json.JSONDataset
+  filepath: data/08_reporting/generated_samples.json
+
+# Model checkpoints (for production use)
+best_model_checkpoint:
+  type: pickle.PickleDataset
+  filepath: data/06_models/best_model.pt
+
+final_model_checkpoint:
+  type: pickle.PickleDataset
+  filepath: data/06_models/final_model.pt
+
+# Training metrics and logs
+training_metrics:
+  type: json.JSONDataset
+  filepath: data/08_reporting/training_metrics.json
+
+byte_tokenization.validation_stats_byte:
+  type: json.JSONDataset
+  filepath: data/08_reporting/validation_stats_byte.json
+  
+bpe_tokenization.validation_stats_bpe:
+  type: json.JSONDataset
+  filepath: data/08_reporting/validation_stats_bpe.json
+
+# Final training data
+training_data:
+  type: pickle.PickleDataset
+  filepath: data/05_model_input/training_data.pkl
+
+byte_tokenization.training_data_byte:
+  type: pickle.PickleDataset
+  filepath: data/05_model_input/training_data_byte.pkl
+  
+bpe_tokenization.training_data_bpe:
+  type: pickle.PickleDataset
+  filepath: data/05_model_input/training_data_bpe.pkl
+
+# Tokenizer artifacts (for BPE)
+tokenizer_artifacts:
+  type: pickle.PickleDataset
+  filepath: data/06_models/tokenizer_bpe.pkl
+
+# Enhanced pipeline outputs
+dataset_fingerprint:
+  type: MemoryDataset
+
+data_samples:
+  type: MemoryDataset
+
+vocabulary_info:
+  type: json.JSONDataset
+  filepath: data/06_models/vocabulary_info.json
+
+# Sample training datasets from existing phases
+tiny_text_file:
+  type: text.TextDataset
+  filepath: data/01_raw/tiny.txt
+  
+shakespeare_text:
+  type: text.TextDataset
+  filepath: data/01_raw/shakespeare.txt
+
+# LLM Training specific datasets
+basic_gpt.training_config:
+  type: MemoryDataset
+
+basic_gpt.model_artifacts:
+  type: MemoryDataset
+
+basic_gpt.artifacts_summary:
+  type: json.JSONDataset
+  filepath: data/08_reporting/basic_gpt_training_summary.json
+
+basic_gpt.generated_samples:
+  type: json.JSONDataset
+  filepath: data/08_reporting/basic_gpt_generated_samples.json
+
+modern_gpt.training_config:
+  type: MemoryDataset
+
+modern_gpt.model_artifacts:
+  type: MemoryDataset
+
+modern_gpt.artifacts_summary:
+  type: json.JSONDataset
+  filepath: data/08_reporting/modern_gpt_training_summary.json
+
+modern_gpt.generated_samples:
+  type: json.JSONDataset
+  filepath: data/08_reporting/modern_gpt_generated_samples.json
+
+production_gpt.training_config:
+  type: MemoryDataset
+
+production_gpt.model_artifacts:
+  type: MemoryDataset
+
+production_gpt.artifacts_summary:
+  type: json.JSONDataset
+  filepath: data/08_reporting/production_gpt_training_summary.json
+
+production_gpt.generated_samples:
+  type: json.JSONDataset
+  filepath: data/08_reporting/production_gpt_generated_samples.json

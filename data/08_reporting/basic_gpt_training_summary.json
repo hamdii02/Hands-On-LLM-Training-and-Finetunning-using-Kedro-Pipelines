@@ -1,0 +1,10 @@
+{
+  "model_state_dict_saved": true,
+  "config_saved": true,
+  "metrics_saved": true,
+  "final_train_loss": 2.2870444297790526,
+  "final_val_loss": 2.3449185848236085,
+  "best_val_loss": 2.3592782020568848,
+  "total_parameters": 494080,
+  "trainable_parameters": 494080
+}
